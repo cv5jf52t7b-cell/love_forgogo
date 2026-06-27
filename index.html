@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdalrahman ❤️ Gogo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- 1. Password Lock Screen -->
+    <div id="lockScreen" class="glass-container active">
+        <div class="lock-card">
+            <div class="heart-icon-lock">❤️</div>
+            <h2>Enter Our Secret Key</h2>
+            <div class="input-wrapper">
+                <input type="password" id="passwordInput" placeholder="Password...">
+                <button id="loginBtn">Unlock</button>
+            </div>
+            <p id="errorMessage" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapped for Smooth Reveal -->
+    <div id="mainWebsite" class="hidden">
+        
+        <!-- Floating Music Player -->
+        <div class="music-player">
+            <button id="musicToggle" class="music-btn" aria-label="Toggle Music">
+                <span class="icon">🎵</span>
+                <span class="music-text">I Found Love</span>
+            </button>
+            <!-- Hidden Audio Element - User can change src to real path -->
+            <audio id="bgMusic" loop>
+                <source src="music.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- 2. Hero Section -->
+        <header class="hero-section">
+            <h1 class="hero-title">Abdalrahman <span class="heart-pulse">❤️</span> Gogo</h1>
+            <p class="hero-subtitle">Every love story is beautiful, but ours is my favorite.</p>
+            <div class="scroll-indicator">↓</div>
+        </header>
+
+        <!-- 4. Love Counter Section -->
+        <section class="counter-section">
+            <div class="glass-card counter-card">
+                <h2 class="section-title">Our Love Journey</h2>
+                <div class="counter-container">
+                    <div class="counter-box">
+                        <span id="days" class="gold-text">00</span>
+                        <span class="label">Days</span>
+                    </div>
+                    <div class="counter-box">
+                        <span id="hours" class="gold-text">00</span>
+                        <span class="label">Hours</span>
+                    </div>
+                    <div class="counter-box">
+                        <span id="minutes" class="gold-text">00</span>
+                        <span class="label">Minutes</span>
+                    </div>
+                    <div class="counter-box">
+                        <span id="seconds" class="gold-text">00</span>
+                        <span class="label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Love Letter Section -->
+        <section class="letter-section">
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter" id="letter">
+                        <div class="letter-text" id="typewriterText"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="envelope-hint">Click the envelope to open our letter ❤️</p>
+        </section>
+
+        <!-- 5. Photo Gallery Section -->
+        <section class="gallery-section">
+            <h2 class="section-title gold-glow">Captured Moments</h2>
+            <div class="gallery-grid">
+                <!-- 8 Placeholders as requested -->
+                <div class="gallery-item"><img src="images/1.jpg" alt="Memory 1" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&auto=format&fit=crop';"></div>
+                <div class="gallery-item"><img src="images/2.jpg" alt="Memory 2" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&auto=format&fit=crop';"></div>
+                <div class="gallery-item"><img src="images/3.jpg" alt="Memory 3" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop';"></div>
+                <div class="gallery-item"><img src="images/4.jpg" alt="Memory 4" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&auto=format&fit=crop';"></div>
+                <div class="gallery-item"><img src="images/5.jpg" alt="Memory 5" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&auto=format&fit=crop';"></div>
+                <div class="gallery-item"><img src="images/6.jpg" alt="Memory 6" onerror="this.src='https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&auto=format&fit=crop';"></div>
+                <div class="gallery-item"><img src="images/7.jpg" alt="Memory 7" onerror="this.src='https://images.unsplash.com/photo-1507504038482-7621c330ecff?w=500&auto=format&fit=crop';"></div>
+                <div class="gallery-item"><img src="images/8.jpg" alt="Memory 8" onerror="this.src='https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?w=500&auto=format&fit=crop';"></div>
+            </div>
+        </section>
+
+        <!-- 7. Memories Timeline Section -->
+        <section class="timeline-section">
+            <h2 class="section-title">Our Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item left animate-on-scroll">
+                    <div class="glass-card timeline-content">
+                        <h3>First Meeting</h3>
+                        <p>The universe aligned and brought us together, marking the beautiful beginning of everything.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right animate-on-scroll">
+                    <div class="glass-card timeline-content">
+                        <h3>First Hug</h3>
+                        <p>In your arms, the entire world fell completely silent. A perfect moment of peace and comfort.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left animate-on-scroll">
+                    <div class="glass-card timeline-content">
+                        <h3>First Trip</h3>
+                        <p>Exploring new horizons, creating unforgettable laughs, and writing pages of our grand adventure.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right animate-on-scroll">
+                    <div class="glass-card timeline-content">
+                        <h3>Future Together ❤️</h3>
+                        <p>A lifetime of endless dreams, deep love, and beautiful adventures yet to unroll.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Container -->
+        <div id="lightbox" class="lightbox">
+            <span class="lightbox-close">&times;</span>
+            <img class="lightbox-content" id="lightboxImg">
+        </div>
+
+        <!-- 9. Footer -->
+        <footer>
+            <p class="footer-accent">Forever & Always ❤️</p>
+            <p class="footer-credits">Made with love by Abdalrahman</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

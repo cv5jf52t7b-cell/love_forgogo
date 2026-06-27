@@ -1,0 +1,637 @@
+/* 10. Styling - Premium Dark & Gold Glassmorphism Theme */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #e6e6e6;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Background Canvas Layer */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Global Glass Design Tokens */
+.glass-card {
+    background: rgba(25, 25, 25, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 2.5rem;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(212, 175, 55, 0.6);
+    box-shadow: 0 12px 40px 0 rgba(212, 175, 55, 0.15);
+}
+
+.gold-text {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+/* 1. Password Lock Screen styling */
+#lockScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#lockScreen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lock-card {
+    background: rgba(20, 20, 20, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.lock-card h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+}
+
+.heart-icon-lock {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    animation: pulse 1.5s infinite;
+}
+
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input-wrapper input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 12px 20px;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.input-wrapper button {
+    background: linear-gradient(135deg, #d4af37 0%, #aa8413 100%);
+    border: none;
+    color: #000;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-wrapper button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.error-msg {
+    margin-top: 1rem;
+    color: #ff4d4d;
+    font-size: 0.95rem;
+    font-weight: 500;
+    height: 20px;
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Main Site Wrapper Layout */
+#mainWebsite {
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+}
+
+#mainWebsite.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 3. Floating Music Player Style */
+.music-player {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.music-btn {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.music-btn:hover {
+    border-color: #d4af37;
+    background: rgba(212, 175, 55, 0.15);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.music-btn.playing {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(0,0,0,0.6));
+    border-color: #d4af37;
+}
+
+/* 2. Hero Section Layout */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    background: radial-gradient(circle at center, rgba(20,20,20,0.2) 0%, rgba(13,13,13,0.8) 100%);
+}
+
+.hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #ffffff 30%, #d4af37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.5rem;
+    color: #e6e6e6;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.heart-pulse {
+    display: inline-block;
+    animation: pulse 1.4s infinite ease-in-out;
+    -webkit-text-fill-color: initial;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    font-size: 1.8rem;
+    color: rgba(212, 175, 55, 0.6);
+    animation: bounce 2s infinite;
+}
+
+/* 4. Love Counter Styling */
+.counter-section {
+    padding: 6rem 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.counter-card {
+    max-width: 750px;
+    width: 100%;
+    text-align: center;
+}
+
+.counter-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.counter-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 110px;
+}
+
+.counter-box span.gold-text {
+    font-size: 3rem;
+}
+
+.counter-box .label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #a6a6a6;
+    margin-top: 0.5rem;
+}
+
+/* 6. Love Envelope & Letter Styling */
+.letter-section {
+    padding: 6rem 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.envelope-wrapper {
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #1f1d16;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #2a271e;
+    border-top-color: rgba(212,175,55,0.7);
+    transform-origin: top;
+    transition: transform 0.4s ease 0.2s, z-index 0.2s ease 0.2s;
+    z-index: 4;
+}
+
+.pocket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #1a1813;
+    z-index: 3;
+}
+
+.pocket::before {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -150px;
+    border-left: 150px solid #14130f;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid transparent;
+}
+
+.letter {
+    position: absolute;
+    bottom: 5px;
+    left: 15px;
+    width: 270px;
+    height: 180px;
+    background: #faf6eb;
+    border-radius: 8px;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    transition: transform 0.5s ease, z-index 0.1s ease;
+    z-index: 2;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.letter-text {
+    font-family: 'Montserrat', sans-serif;
+    color: #1a1a1a;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* Envelope Open State Class */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+    transition: transform 0.4s ease, z-index 0.2s ease 0.4s;
+}
+
+.envelope.open .letter {
+    transform: translateY(-130px) scale(1.1);
+    z-index: 5;
+    height: 280px;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    transition: transform 0.5s ease 0.4s, z-index 0.1s ease 0.4s;
+}
+
+.envelope-hint {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.6);
+}
+
+/* 5. Captured Moments Responsive Grid Layout */
+.gallery-section {
+    padding: 6rem 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: block;
+    columns: 4 250px;
+    column-gap: 1.5rem;
+}
+
+.gallery-item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: #141414;
+    cursor: pointer;
+    transform: translateY(0);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-6px);
+    border-color: #d4af37;
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+/* Fullscreen Lightbox */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.95);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 8px;
+    border: 1px solid rgba(212,175,55,0.5);
+    box-shadow: 0 0 30px rgba(212,175,55,0.2);
+    transform: scale(0.95);
+    transition: transform 0.4s ease;
+}
+
+.lightbox.active .lightbox-content {
+    transform: scale(1);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 200;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.lightbox-close:hover {
+    color: #d4af37;
+}
+
+/* 7. Memories Timeline Layout Architecture */
+.timeline-section {
+    padding: 6rem 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline {
+    position: relative;
+    margin: 0 auto;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.5) 15%, rgba(212, 175, 55, 0.5) 85%, transparent);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background-color: transparent;
+    width: 50%;
+}
+
+.timeline-item::after {
+    content: '❤️';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    right: -14px;
+    top: 25px;
+    background-color: #0d0d0d;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    box-shadow: 0 0 10px rgba(212,175,55,0.4);
+}
+
+.left { left: 0; }
+.right { left: 50%; }
+
+.right::after { left: -10px; }
+
+.timeline-content h3 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    margin-bottom: 0.8rem;
+    font-size: 1.25rem;
+}
+
+.timeline-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #cccccc;
+}
+
+/* Intersection Observer Scroll Animation Classes */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-on-scroll.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 9. Premium Footer Styling */
+footer {
+    padding: 4rem 20px;
+    text-align: center;
+    border-top: 1px solid rgba(212,175,55,0.15);
+    background: linear-gradient(to top, #050505, transparent);
+    position: relative;
+    z-index: 10;
+}
+
+.footer-accent {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 0.8rem;
+}
+
+.footer-credits {
+    font-size: 0.85rem;
+    color: #8c8c8c;
+    letter-spacing: 1px;
+}
+
+/* Keyframe Animations Engine */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); text-shadow: 0 0 15px rgba(212,175,55,0.6); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* 10. Precision Mobile Responsiveness Design Rules */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.3rem; }
+    .hero-subtitle { font-size: 1.8rem; }
+    .section-title { font-size: 1.7rem; }
+    
+    .timeline::after { left: 31px; }
+    .timeline-item { width: 100%%; padding-left: 70px; padding-right: 20px; }
+    .timeline-item.right { left: 0%%; }
+    .timeline-item::after { left: 20px; right: auto; }
+    .right::after { left: 20px; }
+    
+    .gallery-grid { columns: 2 160px; }
+    .counter-box span.gold-text { font-size: 2.2rem; }
+}
